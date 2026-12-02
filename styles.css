@@ -295,3 +295,8 @@ body.lb-open { overflow: hidden; }
 .contact-details .wa-link, .contact-details .social-link { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 32px; line-height: 0; }
 .contact-details .wa-link svg, .contact-details .social-link svg { display: block; }
 .contact-details .social-link { margin-left: 14px; }
+
+/* Social icons in the footer */
+.footer-social { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.footer-social a { display: inline-flex; align-items: center; justify-content: center; height: 32px; line-height: 0; }
+.footer-social svg { display: block; }
