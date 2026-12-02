@@ -114,3 +114,74 @@ document.querySelector(".brand").addEventListener("click", (e) => {
   history.replaceState(null, "", location.pathname);
   window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
+
+// Gallery viewer: click a photo to open it full screen and step through all gallery photos
+{
+  const photos = [...document.querySelectorAll(".gallery-grid img")];
+  if (photos.length) {
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Gallery photo viewer");
+    box.innerHTML =
+      '<button class="lb-close" aria-label="Close">&times;</button>' +
+      '<button class="lb-prev" aria-label="Previous photo">&lsaquo;</button>' +
+      '<img alt="">' +
+      '<button class="lb-next" aria-label="Next photo">&rsaquo;</button>' +
+      '<p class="lb-count"></p>';
+    document.body.appendChild(box);
+    const big = box.querySelector("img");
+    const count = box.querySelector(".lb-count");
+    let index = 0;
+
+    const show = (i) => {
+      index = (i + photos.length) % photos.length;
+      big.src = photos[index].src;
+      big.alt = photos[index].alt;
+      count.textContent = `${index + 1} / ${photos.length}`;
+    };
+    const open = (i) => {
+      show(i);
+      box.classList.add("open");
+      document.body.classList.add("lb-open");
+      box.querySelector(".lb-close").focus();
+    };
+    const close = () => {
+      box.classList.remove("open");
+      document.body.classList.remove("lb-open");
+      photos[index].focus();
+    };
+
+    photos.forEach((img, i) => {
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => open(i));
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+      });
+    });
+
+    box.querySelector(".lb-close").addEventListener("click", close);
+    box.querySelector(".lb-prev").addEventListener("click", () => show(index - 1));
+    box.querySelector(".lb-next").addEventListener("click", () => show(index + 1));
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+
+    // Swipe left/right on phones
+    let startX = null;
+    box.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  }
+}

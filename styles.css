@@ -273,3 +273,15 @@ textarea { resize: vertical; }
 .field.has-error input, .field.has-error textarea { border-bottom: 2px solid var(--error); }
 .field-error { color: var(--error); font-size: .82rem; margin: 6px 0 0; }
 .form-status.is-error { color: var(--error); }
+
+/* Gallery viewer (script.js) */
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(10, 14, 12, .94); }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 86vh; object-fit: contain; border-radius: var(--radius); }
+.lightbox button { position: absolute; background: none; border: 0; color: #fff; cursor: pointer; line-height: 1; padding: 8px 14px; }
+.lb-close { top: 12px; right: 16px; font-size: 2.6rem; }
+.lb-prev, .lb-next { top: 50%; transform: translateY(-50%); font-size: 3.4rem; }
+.lb-prev { left: 8px; }
+.lb-next { right: 8px; }
+.lb-count { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0; text-align: center; color: #fff; font-size: .9rem; letter-spacing: .1em; }
+body.lb-open { overflow: hidden; }
