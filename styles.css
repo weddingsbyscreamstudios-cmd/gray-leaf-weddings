@@ -308,3 +308,7 @@ body.lb-open { overflow: hidden; }
 
 /* Full studio name on one line */
 .brand-mark { white-space: nowrap; }
+
+/* Keep the nav name on one line */
+.brand { flex-shrink: 0; white-space: nowrap; }
+.brand-text { white-space: nowrap; }
