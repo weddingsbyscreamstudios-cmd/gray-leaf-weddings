@@ -305,3 +305,6 @@ body.lb-open { overflow: hidden; }
 .brand { flex-direction: row; align-items: center; gap: 12px; }
 .brand-logo { height: 52px; width: auto; display: block; }
 .brand-text { display: flex; flex-direction: column; }
+
+/* Full studio name on one line */
+.brand-mark { white-space: nowrap; }
