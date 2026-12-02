@@ -1,4 +1,4 @@
-# Netlify settings for the Screem Weddings website (plain files, no build step).
+# Netlify settings for the Gray Leaf Weddings website (plain files, no build step).
 # Not deployed yet: publishing needs the owner's approval.
 [build]
   publish = "."

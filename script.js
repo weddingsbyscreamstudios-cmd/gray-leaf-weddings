@@ -1,4 +1,4 @@
-// Screem Weddings Productions — small interactions (no libraries)
+// Gray Leaf Weddings — small interactions (no libraries)
 document.documentElement.classList.add("js");
 
 // Sticky header background after scrolling
@@ -70,7 +70,7 @@ form.addEventListener("submit", async (e) => {
   const data = new FormData(form);
   data.append("access_key", WEB3FORMS_KEY);
   data.append("subject", "New wedding enquiry from the website");
-  data.append("from_name", "Screem Weddings website");
+  data.append("from_name", "Gray Leaf Weddings website");
 
   const label = submitBtn.textContent;
   submitBtn.textContent = "Sending…";

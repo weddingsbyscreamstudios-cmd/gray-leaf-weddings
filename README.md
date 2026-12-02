@@ -1,9 +1,9 @@
 # Website
 
-The Screem Weddings Productions website (DL-033, DL-034). **Status: live on GitHub Pages with placeholder content.**
+The Gray Leaf Weddings website (DL-033, DL-034). **Status: live on GitHub Pages with placeholder content.**
 
-- Live site: https://weddingsbyscreamstudios-cmd.github.io/screem-weddings-website/
-- Repository (public): https://github.com/weddingsbyscreamstudios-cmd/screem-weddings-website
+- Live site: https://weddingsbyscreamstudios-cmd.github.io/gray-leaf-weddings/
+- Repository (public): https://github.com/weddingsbyscreamstudios-cmd/gray-leaf-weddings
 
 ## Files
 | File | What it is |
